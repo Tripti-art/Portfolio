@@ -561,6 +561,34 @@ body {
   margin-top: 12px;
 }
 
+.cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cert-list li + li {
+  margin-top: 0;
+}
+
+.cert-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cert-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 4px;
+  flex-shrink: 0;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(109, 76, 156, 0.06);
+}
+
 /* Contact */
 .contact-box {
   text-align: center;
