@@ -27,27 +27,25 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow">Ranchi, Jharkhand, India · IIM Bangalore (BBA DBE)</p>
-          <h1>Designing intuitive digital experiences &amp; growth strategies.</h1>
-          <p class="hero-sub">
-            I'm <strong>Tripti Munda</strong>, a management student with a strong focus on
-            <strong>UI/UX Design</strong>, <strong>Meta Ads</strong>, and <strong>Digital Marketing</strong>.
-            I combine user-centered design with business development and data-driven growth.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="Tripti_Munda_CV%20(1).pdf" target="_blank" rel="noopener" class="btn btn-secondary">Download CV</a>
-          </div>
+      <div class="container hero-centered">
+        <div class="hero-photo-wrap">
+          <img src="profile.jpg" alt="Tripti Munda" class="hero-photo" />
         </div>
-        <div class="hero-card">
-          <div class="stat-pill">UI/UX &amp; Design Systems</div>
-          <div class="stat-pill">Meta Ads &amp; Lead Gen</div>
-          <div class="stat-pill">Business &amp; Growth Strategy</div>
-          <div class="hero-quote">
-            “Bridging clean visual design with measurable business outcomes.”
-          </div>
+        <p class="eyebrow">Ranchi, Jharkhand, India · IIM Bangalore (BBA DBE)</p>
+        <h1>Hi, I'm Tripti Munda.</h1>
+        <p class="hero-sub">
+          A management student with a strong focus on <strong>UI/UX Design</strong>,
+          <strong>Meta Ads</strong>, and <strong>Digital Marketing</strong>—bridging
+          user-centered design with business development and data-driven growth.
+        </p>
+        <div class="hero-pills">
+          <span class="stat-pill">UI/UX &amp; Design Systems</span>
+          <span class="stat-pill">Meta Ads &amp; Lead Gen</span>
+          <span class="stat-pill">Business &amp; Growth Strategy</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="Tripti_Munda_CV%20(1).pdf" target="_blank" rel="noopener" class="btn btn-secondary">Download CV</a>
         </div>
       </div>
     </section>
@@ -55,11 +53,12 @@
     <!-- Experience -->
     <section id="experience" class="section">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tag">Career</p>
-          <h2>Work Experience</h2>
-        </div>
-        <div class="timeline">
+        <div class="main-box">
+          <div class="section-header">
+            <p class="section-tag">Career</p>
+            <h2>Work Experience</h2>
+          </div>
+          <div class="timeline">
           <article class="card">
             <div class="card-top">
               <div>
@@ -102,18 +101,20 @@
             </ul>
           </article>
         </div>
+        </div>
       </div>
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="section section-alt">
+    <section id="projects" class="section">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tag">Selected Work</p>
-          <h2>Projects</h2>
-        </div>
-        <div class="projects-grid">
-          <article class="card project-card">
+        <div class="main-box main-box-peach">
+          <div class="section-header">
+            <p class="section-tag">Selected Work</p>
+            <h2>Projects</h2>
+          </div>
+          <div class="projects-grid">
+          <article class="card project-card clickable-project" data-type="images" data-folder="Tripti%20Munda_24120920_SPMS_Final%20Project" data-count="11" data-title="Business Metrics Modelling" tabindex="0" role="button">
             <div class="project-meta">
               <span class="tag">Analytics · Excel</span>
               <span class="year">2025</span>
@@ -123,10 +124,10 @@
               Modelled Customer Lifetime Value (CLTV) and other key business metrics using Pivot Tables
               and advanced Excel functions on a dataset of 300,000+ records.
             </p>
-            <a href="Tripti%20Munda_24120920_SPMS_Final%20Project" target="_blank" rel="noopener" class="card-link">View Project →</a>
+            <span class="card-link">Click to preview project →</span>
           </article>
 
-          <article class="card project-card">
+          <article class="card project-card clickable-project" data-type="pdf" data-src="GudGum%20Social%20Media%20Marketing%20Presentation.pdf" data-title="Social Media Marketing Audit – Good Gums" tabindex="0" role="button">
             <div class="project-meta">
               <span class="tag">Marketing · Audit</span>
               <span class="year">2024</span>
@@ -137,10 +138,10 @@
               engagement rates, and competitor benchmarking—and delivered an actionable content calendar
               and visual branding roadmap.
             </p>
-            <a href="GudGum%20Social%20Media%20Marketing%20Presentation.pdf" target="_blank" rel="noopener" class="card-link">View Presentation (PDF) →</a>
+            <span class="card-link">Click to preview PDF →</span>
           </article>
 
-          <article class="card project-card">
+          <article class="card project-card clickable-project" data-type="pdf" data-src="Homeo%20Bites%20-%20healty%20snacks%20and%20drinks.pdf" data-title="Startup Pitch – Homeo Bites" tabindex="0" role="button">
             <div class="project-meta">
               <span class="tag">Strategy · Venture</span>
               <span class="year">2024</span>
@@ -151,26 +152,26 @@
               and recovery drinks), complete with market sizing, target segmentation (women 18–35),
               pricing, and go-to-market strategy.
             </p>
-            <a href="Homeo%20Bites%20-%20healty%20snacks%20and%20drinks.pdf" target="_blank" rel="noopener" class="card-link">View Pitch Deck (PDF) →</a>
+            <span class="card-link">Click to preview PDF →</span>
           </article>
         </div>
 
-        <div class="artifact-viewer card">
+        <div id="artifact-viewer" class="artifact-viewer card" hidden>
           <div class="artifact-header">
             <div>
-              <p class="section-tag">Embedded Previews</p>
-              <h3>Work &amp; Certificate Artifacts</h3>
+              <p class="section-tag">Project Preview</p>
+              <h3 id="artifact-title">Project Preview</h3>
             </div>
-            <div class="artifact-tabs" role="tablist" aria-label="Artifact previews">
-              <button class="tab-btn active" data-src="GudGum%20Social%20Media%20Marketing%20Presentation.pdf" role="tab" aria-selected="true">Good Gums Audit</button>
-              <button class="tab-btn" data-src="Homeo%20Bites%20-%20healty%20snacks%20and%20drinks.pdf" role="tab" aria-selected="false">Homeo Bites Pitch</button>
-              <button class="tab-btn" data-src="Certificate%20Goldman%20Sachs%20-%20Copy.pdf" role="tab" aria-selected="false">Goldman Sachs Cert</button>
-              <button class="tab-btn" data-src="Tripti_Munda_CV%20(1).pdf" role="tab" aria-selected="false">CV (PDF)</button>
+            <div class="artifact-actions">
+              <a id="artifact-open-tab" href="#" target="_blank" rel="noopener" class="tab-btn">Open in New Tab ↗</a>
+              <button id="artifact-close" class="tab-btn" type="button">Close ✕</button>
             </div>
           </div>
-          <div class="artifact-frame-wrap">
-            <iframe id="artifact-frame" src="GudGum%20Social%20Media%20Marketing%20Presentation.pdf" title="Artifact Preview"></iframe>
+          <div id="artifact-frame-wrap" class="artifact-frame-wrap">
+            <iframe id="artifact-frame" src="" title="Artifact Preview"></iframe>
           </div>
+          <div id="artifact-gallery" class="artifact-gallery" hidden></div>
+        </div>
         </div>
       </div>
     </section>
@@ -178,11 +179,12 @@
     <!-- Skills -->
     <section id="skills" class="section">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tag">Capabilities</p>
-          <h2>Skills &amp; Tools</h2>
-        </div>
-        <div class="skills-grid">
+        <div class="main-box">
+          <div class="section-header">
+            <p class="section-tag">Capabilities</p>
+            <h2>Skills &amp; Tools</h2>
+          </div>
+          <div class="skills-grid">
           <div class="card">
             <h3>Design Skills</h3>
             <div class="pill-group">
@@ -206,6 +208,7 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -217,10 +220,15 @@
             <p class="section-tag">Academic</p>
             <h2>Education</h2>
           </div>
-          <div class="card">
-            <h3>Indian Institute of Management, Bangalore (IIM-B)</h3>
-            <p class="company">BBA in Digital Business &amp; Entrepreneurship (DBE) · 2nd Year</p>
-            <p class="muted">2024 – 2027</p>
+          <div class="card edu-card">
+            <div class="edu-header">
+              <img src="IIM_Bangalore_Logo.svg.webp" alt="IIM Bangalore Logo" class="edu-logo" />
+              <div>
+                <h3>Indian Institute of Management, Bangalore (IIM-B)</h3>
+                <p class="company">BBA in Digital Business &amp; Entrepreneurship (DBE) · 3rd Year</p>
+                <p class="muted">2024 – 2027</p>
+              </div>
+            </div>
             <hr class="divider" />
             <p class="muted">Class XII (JAC): 82.2% · Class X (ICSE): 79.8%</p>
           </div>
@@ -233,7 +241,7 @@
           </div>
           <div class="card">
             <ul class="clean-list">
-              <li><strong>JP Morgan</strong> – Investment Banking Job Simulation (2025)</li>
+              <li><strong>JP Morgan</strong> – Investment Banking Job Simulation (2025) · <a href="Jp%20morgan.pdf" target="_blank" rel="noopener" class="inline-link">View Certificate</a></li>
               <li><strong>Goldman Sachs</strong> – Operations Job Simulation (2025) · <a href="Certificate%20Goldman%20Sachs%20-%20Copy.pdf" target="_blank" rel="noopener" class="inline-link">View Certificate</a></li>
               <li><strong>Leadership</strong> – Led and managed a team of five; House Captain for 2 years at school level.</li>
             </ul>

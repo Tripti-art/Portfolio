@@ -15,19 +15,70 @@ if (menuToggle && navLinks) {
   });
 }
 
-const tabButtons = document.querySelectorAll('.tab-btn');
+const projectCards = document.querySelectorAll('.clickable-project');
+const artifactViewer = document.getElementById('artifact-viewer');
+const artifactTitle = document.getElementById('artifact-title');
+const artifactFrameWrap = document.getElementById('artifact-frame-wrap');
 const artifactFrame = document.getElementById('artifact-frame');
+const artifactGallery = document.getElementById('artifact-gallery');
+const artifactOpenTab = document.getElementById('artifact-open-tab');
+const artifactClose = document.getElementById('artifact-close');
 
-if (tabButtons.length && artifactFrame) {
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tabButtons.forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      artifactFrame.src = btn.dataset.src;
+function openProjectPreview(card) {
+  projectCards.forEach((c) => c.classList.remove('active-project'));
+  card.classList.add('active-project');
+
+  const type = card.dataset.type;
+  const title = card.dataset.title || 'Project Preview';
+  artifactTitle.textContent = title;
+  card.insertAdjacentElement('afterend', artifactViewer);
+  artifactViewer.hidden = false;
+
+  if (type === 'pdf') {
+    const src = card.dataset.src;
+    artifactGallery.hidden = true;
+    artifactGallery.innerHTML = '';
+    artifactFrameWrap.hidden = false;
+    artifactFrame.src = src;
+    artifactOpenTab.hidden = false;
+    artifactOpenTab.href = src;
+  } else if (type === 'images') {
+    const folder = card.dataset.folder;
+    const count = parseInt(card.dataset.count || '1', 10);
+    artifactFrameWrap.hidden = true;
+    artifactFrame.src = '';
+    artifactOpenTab.hidden = true;
+    artifactGallery.hidden = false;
+    artifactGallery.innerHTML = '';
+    for (let i = 1; i <= count; i++) {
+      const img = document.createElement('img');
+      img.src = `${folder}/${i}.png`;
+      img.alt = `${title} slide ${i}`;
+      img.loading = 'lazy';
+      artifactGallery.appendChild(img);
+    }
+  }
+
+  artifactViewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+if (projectCards.length && artifactViewer) {
+  projectCards.forEach((card) => {
+    card.addEventListener('click', () => openProjectPreview(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProjectPreview(card);
+      }
     });
   });
+
+  if (artifactClose) {
+    artifactClose.addEventListener('click', () => {
+      artifactViewer.hidden = true;
+      artifactFrame.src = '';
+      artifactGallery.innerHTML = '';
+      projectCards.forEach((c) => c.classList.remove('active-project'));
+    });
+  }
 }
