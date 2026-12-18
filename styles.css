@@ -319,6 +319,28 @@ body {
   text-decoration: underline;
 }
 
+.project-card .card-link {
+  margin-top: auto;
+  align-self: flex-start;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(109, 76, 156, 0.22);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover .card-link,
+.project-card .card-link:hover {
+  background: #593b85;
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(109, 76, 156, 0.3);
+}
+
 .timeline {
   display: flex;
   flex-direction: column;
@@ -589,6 +611,45 @@ body {
   box-shadow: 0 3px 10px rgba(109, 76, 156, 0.06);
 }
 
+/* Volunteering Photo Slider (Right to Left) */
+.volunteer-slider {
+  overflow: hidden;
+  margin-top: 22px;
+  border-radius: 14px;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.volunteer-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: slideLeft 24s linear infinite;
+}
+
+.volunteer-slider:hover .volunteer-track {
+  animation-play-state: paused;
+}
+
+.volunteer-track img {
+  width: 260px;
+  height: 185px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(109, 76, 156, 0.08);
+}
+
+@keyframes slideLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 /* Contact */
 .contact-box {
   text-align: center;
@@ -643,5 +704,55 @@ body {
 
   .menu-toggle {
     display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .section {
+    padding: 24px 0;
+  }
+
+  .hero {
+    padding: 40px 0 36px;
+  }
+
+  .hero-photo-wrap {
+    width: 210px;
+    height: 210px;
+    margin-bottom: 18px;
+  }
+
+  .main-box {
+    padding: 20px 14px;
+    border-radius: 18px;
+  }
+
+  .card {
+    padding: 20px 18px;
+  }
+
+  .card-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .edu-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .artifact-frame-wrap {
+    height: 400px;
+  }
+
+  .volunteer-track img {
+    width: 210px;
+    height: 150px;
   }
 }
